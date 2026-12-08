@@ -7,6 +7,10 @@ LOGS_DIR = os.path.join(PROJECT_DIR, "logs")
 
 def prune_logs(keep_count=10):
     # Find all run logs, code files, and result files
+    """Prune logs.
+
+    Args: keep_count.
+    """
     log_files = sorted(glob.glob(os.path.join(LOGS_DIR, "run_*.log")), key=os.path.getmtime)
     code_files = sorted(glob.glob(os.path.join(LOGS_DIR, "code_*.*")), key=os.path.getmtime)
     result_files = sorted(glob.glob(os.path.join(LOGS_DIR, "result_*.json")), key=os.path.getmtime)
